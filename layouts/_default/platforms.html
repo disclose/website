@@ -1,7 +1,5 @@
 {{ define "head" }}
-{{- /* The data date (front matter data_updated) wins; the page file's own date is the fallback. */ -}}
-{{- $updated := .Lastmod -}}
-{{- with .Params.data_updated }}{{ $updated = time.AsTime . }}{{ end -}}
+{{- $updated := partial "data-updated.html" . -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,9 +24,7 @@
 {{ end }}
 
 {{ define "main" }}
-{{- /* The data date (front matter data_updated) wins; the page file's own date is the fallback. */ -}}
-{{- $updated := .Lastmod -}}
-{{- with .Params.data_updated }}{{ $updated = time.AsTime . }}{{ end -}}
+{{- $updated := partial "data-updated.html" . -}}
 {{ partial "page-tldr.html" . }}
 <section class="section-sm">
   <div class="mx-auto max-w-6xl px-4">

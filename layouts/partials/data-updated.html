@@ -1,0 +1,10 @@
+{{- /*
+  The date a page's content last changed, as a time.Time.
+  Order: the submodule data date written by scripts/data-updated.mjs, then front matter
+  data_updated, then the page file's own .Lastmod. Use it wherever a page prints a date
+  (visible line, JSON-LD, Markdown twin, sitemap) so they all agree.
+*/ -}}
+{{- $d := .Lastmod -}}
+{{- with .Params.data_updated }}{{ $d = time.AsTime . }}{{ end -}}
+{{- with site.Data.data_updated }}{{ with index . $.RelPermalink }}{{ $d = time.AsTime . }}{{ end }}{{ end -}}
+{{- return $d -}}

@@ -1,5 +1,7 @@
 # Hugo
 /public/
+# Written by scripts/data-updated.mjs on every build
+/data/data_updated.json
 /resources/_gen/
 hugo_stats.json
 .hugo_build.lock

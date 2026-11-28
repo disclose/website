@@ -12,7 +12,7 @@ The directory lives at https://directory.disclose.io/ (agents: https://directory
 {{ with .Description }}
 > {{ . }}
 {{ end }}
-Source: {{ .Permalink }}{{ if not .Lastmod.IsZero }} · Updated {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+Source: {{ .Permalink }}{{ with partial "data-updated.html" . }}{{ if not .IsZero }} · Updated {{ .Format "2006-01-02" }}{{ end }}{{ end }}
 
 {{ with .RawContent }}{{ . }}{{ else }}This page is generated from data; read it at {{ $.Permalink }}{{ end }}
 {{- end }}

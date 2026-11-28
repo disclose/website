@@ -1,4 +1,5 @@
 {{ define "head" }}
+{{- $updated := partial "data-updated.html" . -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -11,13 +12,14 @@
     "@type": "Organization",
     "name": "disclose.io",
     "url": "https://disclose.io"
-  }{{ with .Lastmod }},
+  }{{ with $updated }},
   "dateModified": {{ .Format "2006-01-02" | jsonify | safeJS }}{{ end }}
 }
 </script>
 {{ end }}
 
 {{ define "main" }}
+{{- $updated := partial "data-updated.html" . -}}
 {{ partial "page-tldr.html" . }}
 <section class="section-sm">
   <div class="mx-auto max-w-6xl px-4">
@@ -33,7 +35,7 @@
            class="text-purple hover:text-purple-dark underline"
            target="_blank" rel="noopener noreferrer">Improve this page</a>!
       </p>
-      {{ with .Lastmod }}<p class="text-sm text-gray-500 mt-1">Last updated: {{ .Format "January 2, 2006" }}</p>{{ end }}
+      {{ with $updated }}<p class="text-sm text-gray-500 mt-1">Last updated: {{ .Format "January 2, 2006" }}</p>{{ end }}
     </header>
 
     {{/* Content from submodule */}}
