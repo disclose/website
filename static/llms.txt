@@ -6,10 +6,10 @@ We maintain open-source databases, policy templates, tools, and resources to mak
 
 ## Open Databases
 
-- [Bug Bounty Platforms](https://disclose.io/platforms/): Community-curated directory of every known bug bounty, vulnerability disclosure, and crowdsourced security platform. Open-source at github.com/disclose/bug-bounty-platforms.
+- [Bug Bounty Platforms](https://disclose.io/platforms/): Community-curated directory of every known bug bounty, vulnerability disclosure, and crowdsourced security platform: 127 platforms in six categories (government and public-interest programs, Web3 and smart-contract, AI and LLM security, vulnerability acquisition and brokered disclosure, ecosystem-specific, general crowdsourced). Last audited 2026-11-25. Open-source at github.com/disclose/bug-bounty-platforms.
 - [VDP Programs](https://directory.disclose.io/): The largest open directory of vulnerability disclosure and bug bounty programs on the public internet. Each entry includes scope, policy URL, and safe-harbor language. Powers lookup.disclose.io.
 - [Research Threats](https://disclose.io/threats/): Canonical public archive of legal threats made against security researchers engaged in good-faith vulnerability disclosure. Open-source at github.com/disclose/research-threats.
-- [State of Disclosure / Scoreboard](https://state.disclose.io): How the 28,000+ organizations in the directory let researchers report vulnerabilities, plus Top 100 scoreboards (Fortune 100, Nasdaq-100, ASX 100, FTSE 100, Auto 100, US federal agencies, states, Secretaries of State, counties) graded L0 to L5 with a quoted source for every grade. Agents: [state.disclose.io/llms.txt](https://state.disclose.io/llms.txt).
+- [State of Disclosure / Scoreboard](https://state.disclose.io): How the 28,000+ organizations in the directory let researchers report vulnerabilities, plus Top 100 scoreboards (Fortune 100, Nasdaq-100, ASX 100, FTSE 100, EU CRA 100, ETSI 100, Auto 100, US federal agencies, states, Secretaries of State, counties) graded L0 to L5 with a quoted source for every grade. Agents: [state.disclose.io/llms.txt](https://state.disclose.io/llms.txt).
 
 ## For agents
 

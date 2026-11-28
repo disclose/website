@@ -1,4 +1,7 @@
 {{ define "head" }}
+{{- /* The data date (front matter data_updated) wins; the page file's own date is the fallback. */ -}}
+{{- $updated := .Lastmod -}}
+{{- with .Params.data_updated }}{{ $updated = time.AsTime . }}{{ end -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -16,13 +19,16 @@
     "@type": "Dataset",
     "name": "disclose.io directory",
     "url": "https://directory.disclose.io/"
-  }{{ with .Lastmod }},
+  }{{ with $updated }},
   "dateModified": {{ .Format "2006-01-02" | jsonify | safeJS }}{{ end }}
 }
 </script>
 {{ end }}
 
 {{ define "main" }}
+{{- /* The data date (front matter data_updated) wins; the page file's own date is the fallback. */ -}}
+{{- $updated := .Lastmod -}}
+{{- with .Params.data_updated }}{{ $updated = time.AsTime . }}{{ end -}}
 {{ partial "page-tldr.html" . }}
 <section class="section-sm">
   <div class="mx-auto max-w-6xl px-4">
@@ -39,7 +45,7 @@
         Is there a platform or detail missing? <a href="mailto:hello@disclose.io?subject=disclose.io%2Fplatforms%20update"
            class="text-purple hover:text-purple-dark underline">Let us know</a>.
       </p>
-      {{ with .Lastmod }}<p class="text-sm text-gray-500 mt-1">Last updated: {{ .Format "January 2, 2006" }}</p>{{ end }}
+      {{ with $updated }}<p class="text-sm text-gray-500 mt-1">Last updated: {{ .Format "January 2, 2006" }}</p>{{ end }}
     </header>
 
     {{/* Table content from submodule */}}
