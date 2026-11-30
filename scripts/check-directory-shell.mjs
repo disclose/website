@@ -59,6 +59,11 @@ export function check(shell, reference, css) {
     if (!/css\/site\.css/.test(sLinks[0])) problems.push(`stylesheet: the shell links ${sLinks[0]}, expected css/site.css`);
     if (!/^https:\/\//.test(sLinks[0])) problems.push("stylesheet: the shell's link is not an absolute https URL (the directory's asset proxy drops the ?v= query)");
     if (!version(sLinks[0])) problems.push("stylesheet: the shell's link has no ?v= hash");
+    // The stylesheet must come from this site's own address (the home page's canonical link), not just any https host.
+    const canon = (reference.match(/<link rel="?canonical"? href="?([^"\s>]+)/) || [])[1] || "";
+    let siteOrigin = ""; try { siteOrigin = new URL(canon).origin; } catch {}
+    if (!siteOrigin) problems.push("stylesheet: the home page has no canonical link to take the site address from");
+    else if (/^https:\/\//.test(sLinks[0]) && new URL(sLinks[0]).origin !== siteOrigin) problems.push(`stylesheet: the shell loads it from ${new URL(sLinks[0]).origin}, expected this site's address ${siteOrigin} (origin)`);
     if (rLinks.length === 1 && version(sLinks[0]) !== version(rLinks[0])) problems.push(`stylesheet: the shell's hash ${version(sLinks[0])} differs from the home page's ${version(rLinks[0])}`);
   }
   for (const [label, re] of [
@@ -95,14 +100,13 @@ if (selfTest) {
     ["wrong hash", shell.replace(/(css\/site\.css\?v=)[0-9a-f]+/, "$1deadbeef00"), css, "hash"],
     ["content marker gone", shell.replace(/VULTRON_CONTENT/, "GONE"), css, "VULTRON_CONTENT"],
     ["noindex gone", shell.replace(/<meta name="?robots"? content="?noindex"?\s*\/?>/, ""), css, "noindex"],
-    ["class not in css", shell.replace("<main", '<main data-y class="zz-not-a-class"').replace('class="zz-not-a-class" class=', "class="), css, null],
+    ["stylesheet from another host", shell.replace(/https:\/\/[^/"'\s>]+\/css\/site\.css/, "https://example.org/css/site.css"), css, "origin"],
     ["css lost a rule", shell, css.replaceAll(".container-wide", ".container-gone"), "container-wide"],
   ];
   let bad = 0;
   if (banner(shell) === "") { console.log("  note: banner is off in this build; the banner case cannot fail and is skipped"); }
   for (const [name, s, c, word] of cases) {
     if (name === "banner removed" && banner(shell) === "") continue;
-    if (name === "class not in css") continue; // covered by "css lost a rule", which exercises the same branch without editing markup
     const p = check(s, reference, c);
     const ok = p.length > 0 && (word === null || p.some((x) => x.includes(word)));
     console.log(`  ${ok ? "ok  " : "MISS"} ${name}: ${p.length} problem(s)`);
@@ -110,6 +114,7 @@ if (selfTest) {
   }
   const clean = check(shell, reference, css);
   console.log(`  ${clean.length === 0 ? "ok  " : "MISS"} unmodified build: ${clean.length} problem(s)`);
+  console.log(`  ${cases.length - (banner(shell) === "" ? 1 : 0)} deliberate breaks run`);
   process.exit(bad || clean.length ? 1 : 0);
 }
 

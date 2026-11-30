@@ -102,6 +102,9 @@
           window.addEventListener('DOMContentLoaded', function() {
             new PagefindUI({
               element: "#search",
+              // Result links are made absolute: this header also renders on directory.disclose.io,
+              // where a site path like /docs/ does not exist.
+              baseUrl: {{ site.BaseURL | jsonify | safeJS }},
               showSubResults: true,
               showImages: false
             });
