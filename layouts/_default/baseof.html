@@ -31,14 +31,12 @@
   <link rel="icon" type="image/png" href="{{ "uploads/favicon.png" | relURL }}">
 
   {{/* Styles */}}
-  {{- /* directory.disclose.io loads this page's shell and stays on the frozen pre-restyle
-       main.css (Casey, 2026-11-25). Every other page uses site.css, cache-busted by hash. */ -}}
-  {{- if eq .Layout "directory-shell" }}
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  {{- else }}
+  {{- /* One stylesheet for every page, cache-busted by hash. directory.disclose.io is built from the
+       /directory-shell/ page, so the shell links it by absolute URL: the directory's asset proxy drops
+       the ?v= query and would serve a stale copy under a new hash. */ -}}
   {{- $v := "" }}{{ if fileExists "static/css/site.css" }}{{ $v = readFile "static/css/site.css" | md5 | truncate 10 "" }}{{ end }}
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}{{ with $v }}?v={{ . }}{{ end }}">
-  {{- end }}
+  {{- $css := cond (eq .Layout "directory-shell") ("css/site.css" | absURL) ("css/site.css" | relURL) }}
+  <link rel="stylesheet" href="{{ $css }}{{ with $v }}?v={{ . }}{{ end }}">
 
   {{/* Alpine.js */}}
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -183,9 +181,9 @@
 <body class="min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false, searchOpen: false }">
   {{/* Header */}}
   {{ partial "announcement.html" . }}
-  {{- /* The directory shell keeps the frozen pre-restyle chrome (layouts/partials/legacy/), matching its frozen main.css. */ -}}
-  {{- $chrome := cond (eq .Layout "directory-shell") "legacy/" "" }}
-  {{ partial (print $chrome "navbar.html") . }}
+  {{- /* directory.disclose.io is built from the /directory-shell/ page, so the banner, header and footer
+       here are the directory's too (scripts/check-directory-shell.mjs enforces that they match). */ -}}
+  {{ partial "navbar.html" . }}
 
   {{/* Main content */}}
   <main class="flex-1">
@@ -193,10 +191,10 @@
   </main>
 
   {{/* Footer */}}
-  {{ partial (print $chrome "footer.html") . }}
+  {{ partial "footer.html" . }}
 
   {{/* Mobile menu */}}
-  {{ partial (print $chrome "mobile-menu.html") . }}
+  {{ partial "mobile-menu.html" . }}
 
   {{/* Google Analytics, loader, cross-domain linker, event tracking */}}
   {{ if eq hugo.Environment "production" }}

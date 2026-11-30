@@ -1,5 +1,9 @@
 {{ define "head" }}
 <meta name="robots" content="noindex">
+{{- /* The directory's own content is styled by the stylesheet it brings with it (inserted at VULTRON_CSS,
+     below, so its rules win). site.css makes every h1 and h2 bold with tight tracking; undo that inside
+     <main> so the directory's headings keep the look their own stylesheet expects. */ -}}
+<style>:where(main) h1,:where(main) h2{font-weight:inherit;letter-spacing:normal}</style>
 <meta name="vultron-placeholder" content="VULTRON_META">
 <meta name="vultron-placeholder" content="VULTRON_CSS">
 {{ end }}
