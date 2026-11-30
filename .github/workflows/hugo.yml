@@ -86,7 +86,7 @@ jobs:
           [ "$n" -ge 1 ] || { echo "::error::report form has no asset options"; exit 1; }
           echo "security page ok: $n asset options"
 
-      - name: Check the directory shell stays on the frozen main.css
+      - name: Check the directory shell matches the site header and footer
         run: npm run check:shell
 
       - name: Build search index

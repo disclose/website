@@ -8,7 +8,7 @@
     "dev:css": "npx tailwindcss -i ./assets/css/main.css -o ./static/css/site.css --watch",
     "prebuild": "node scripts/preprocess-framework.js && node scripts/data-updated.mjs",
     "build": "npm-run-all prebuild build:css build:hugo check:shell build:search",
-    "check:shell": "node scripts/check-frozen-shell.mjs",
+    "check:shell": "node scripts/check-directory-shell.mjs",
     "build:css": "npx tailwindcss -i ./assets/css/main.css -o ./static/css/site.css --minify",
     "build:hugo": "hugo --minify",
     "build:search": "npx pagefind --site public",
