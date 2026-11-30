@@ -42,6 +42,9 @@
           if (document.getElementById('mobile-search')) {
             new PagefindUI({
               element: "#mobile-search",
+              // Result links are made absolute: this header also renders on directory.disclose.io,
+              // where a site path like /docs/ does not exist.
+              baseUrl: {{ site.BaseURL | jsonify | safeJS }},
               showSubResults: false,
               showImages: false
             });
