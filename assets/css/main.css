@@ -265,3 +265,18 @@
   --pagefind-ui-border-radius: 8px;
   --pagefind-ui-font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
 }
+
+/* directory.disclose.io page heading.
+   The directory's index page brings its own heading markup (.widget-header: h1, p, a.get-on-list-btn) and its own
+   rules for it, loaded after this stylesheet. These more specific rules give it the same treatment as the Threats
+   and Platforms page headers. The "Get on the List!" button is left as the directory styles it (Casey, 2026-11-30).
+   Keep the utility lists identical to layouts/_default/threats.html (scripts/check-directory-shell.mjs compares them). */
+main .widget-container .widget-header {
+  @apply mb-8 p-0 text-center;
+}
+main .widget-container .widget-header h1 {
+  @apply text-3xl md:text-4xl font-display font-bold mb-4 text-gray-900 tracking-tight;
+}
+main .widget-container .widget-header p {
+  @apply text-xl text-gray-600 max-w-2xl mx-auto mb-3;
+}

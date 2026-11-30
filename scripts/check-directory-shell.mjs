@@ -81,6 +81,21 @@ export function check(shell, reference, css) {
   return problems;
 }
 
+// The directory's page heading is styled in assets/css/main.css to match the Threats page header. The two must use
+// the same utility classes, or the directory heading silently stops matching its sibling pages.
+export function headingParity(template, cssSource) {
+  const problems = [];
+  const want = { h1: (template.match(/<h1 class="([^"]+)"/) || [])[1], p: (template.match(/<p class="(text-xl[^"]+)"/) || [])[1] };
+  const got = { h1: (cssSource.match(/main \.widget-container \.widget-header h1 \{\s*@apply ([^;]+);/) || [])[1], p: (cssSource.match(/main \.widget-container \.widget-header p \{\s*@apply ([^;]+);/) || [])[1] };
+  for (const k of ["h1", "p"]) {
+    if (!want[k]) { problems.push(`heading parity: could not read the ${k} classes from layouts/_default/threats.html`); continue; }
+    if (!got[k]) { problems.push(`heading parity: no directory heading rule for ${k} in assets/css/main.css`); continue; }
+    const have = new Set(got[k].trim().split(/\s+/)); const missing = want[k].trim().split(/\s+/).filter((c) => !have.has(c));
+    if (missing.length) problems.push(`heading parity: the directory ${k} rule lacks ${missing.join(" ")} (used by the Threats page header)`);
+  }
+  return problems;
+}
+
 const shellPath = join(publicDir, "directory-shell", "index.html");
 const refPath = join(publicDir, "index.html");
 const cssPath = join("static", "css", "site.css");
@@ -112,13 +127,19 @@ if (selfTest) {
     console.log(`  ${ok ? "ok  " : "MISS"} ${name}: ${p.length} problem(s)`);
     if (!ok) bad++;
   }
+  {
+    const t = readFileSync(join("layouts", "_default", "threats.html"), "utf8"), c = readFileSync(join("assets", "css", "main.css"), "utf8");
+    const drift = headingParity(t.replace("text-3xl md:text-4xl", "text-4xl md:text-5xl"), c), same = headingParity(t, c);
+    const ok = drift.length > 0 && same.length === 0; console.log(`  ${ok ? "ok  " : "MISS"} heading parity: Threats header changed -> ${drift.length} problem(s); unchanged -> ${same.length}`); if (!ok) bad++;
+  }
   const clean = check(shell, reference, css);
   console.log(`  ${clean.length === 0 ? "ok  " : "MISS"} unmodified build: ${clean.length} problem(s)`);
   console.log(`  ${cases.length - (banner(shell) === "" ? 1 : 0)} deliberate breaks run`);
   process.exit(bad || clean.length ? 1 : 0);
 }
 
-const problems = check(shell, reference, css);
+const template = readFileSync(join("layouts", "_default", "threats.html"), "utf8"), cssSource = readFileSync(join("assets", "css", "main.css"), "utf8");
+const problems = check(shell, reference, css).concat(headingParity(template, cssSource));
 if (problems.length) {
   console.error("check-directory-shell: FAIL");
   for (const p of problems) console.error("  - " + p);
