@@ -81,19 +81,40 @@ export function check(shell, reference, css) {
   return problems;
 }
 
-// The directory's page heading is styled in assets/css/main.css to match the Threats page header. The two must use
-// the same utility classes, or the directory heading silently stops matching its sibling pages.
-export function headingParity(template, cssSource) {
+// The directory's page heading is styled in assets/css/main.css to match the Threats and Platforms page headers.
+// Each piece (the header block, the title, the description) must use exactly the sibling pages' utility classes,
+// in both directions, plus only the extras listed here, each with the reason it exists. Anything else fails the build.
+export const HEADING_EXTRAS = {
+  header: { "p-0": "the directory's own stylesheet pads this block; the sibling header has no padding to remove" },
+  h1: { "text-gray-900": "on the sibling pages the base h1 rule supplies it", "tracking-tight": "on the sibling pages the base h1 rule supplies it" },
+  p: { "font-sans": "on the sibling pages it is inherited from <body>; the directory's container sets its own font" },
+};
+export function headingParity(templates, cssSource) {
   const problems = [];
-  const want = { h1: (template.match(/<h1 class="([^"]+)"/) || [])[1], p: (template.match(/<p class="(text-xl[^"]+)"/) || [])[1] };
-  const got = { h1: (cssSource.match(/main \.widget-container \.widget-header h1 \{\s*@apply ([^;]+);/) || [])[1], p: (cssSource.match(/main \.widget-container \.widget-header p \{\s*@apply ([^;]+);/) || [])[1] };
-  for (const k of ["h1", "p"]) {
-    if (!want[k]) { problems.push(`heading parity: could not read the ${k} classes from layouts/_default/threats.html`); continue; }
-    if (!got[k]) { problems.push(`heading parity: no directory heading rule for ${k} in assets/css/main.css`); continue; }
-    const have = new Set(got[k].trim().split(/\s+/)); const missing = want[k].trim().split(/\s+/).filter((c) => !have.has(c));
-    if (missing.length) problems.push(`heading parity: the directory ${k} rule lacks ${missing.join(" ")} (used by the Threats page header)`);
+  const read = (t) => ({ header: (t.match(/<header class="(mb-8[^"]*)"/) || [])[1], h1: (t.match(/<h1 class="([^"]+)"/) || [])[1], p: (t.match(/<p class="(text-xl[^"]+)"/) || [])[1] });
+  const css = {
+    header: (cssSource.match(/main \.widget-container \.widget-header \{\s*@apply ([^;]+);/) || [])[1],
+    h1: (cssSource.match(/main \.widget-container \.widget-header h1 \{\s*@apply ([^;]+);/) || [])[1],
+    p: (cssSource.match(/main \.widget-container \.widget-header p \{\s*@apply ([^;]+);/) || [])[1],
+  };
+  const set = (x) => new Set(x.trim().split(/\s+/));
+  for (const [name, t] of Object.entries(templates)) {
+    const want = read(t);
+    for (const k of ["header", "h1", "p"]) {
+      if (!want[k]) { problems.push(`heading parity: could not read the ${k} classes from layouts/_default/${name}.html`); continue; }
+      if (!css[k]) { problems.push(`heading parity: no directory heading rule for ${k} in assets/css/main.css`); continue; }
+      const w = set(want[k]), g = set(css[k]);
+      const missing = [...w].filter((c) => !g.has(c));
+      const extra = [...g].filter((c) => !w.has(c) && !(c in HEADING_EXTRAS[k]));
+      if (missing.length) problems.push(`heading parity: the directory ${k} rule lacks ${missing.join(" ")} (used by the ${name} page header)`);
+      if (extra.length) problems.push(`heading parity: the directory ${k} rule has ${extra.join(" ")}, which the ${name} page header does not (add it there, or list it in HEADING_EXTRAS with a reason)`);
+    }
   }
   return problems;
+}
+
+function siblingTemplates() {
+  return { threats: readFileSync(join("layouts", "_default", "threats.html"), "utf8"), platforms: readFileSync(join("layouts", "_default", "platforms.html"), "utf8") };
 }
 
 const shellPath = join(publicDir, "directory-shell", "index.html");
@@ -128,18 +149,25 @@ if (selfTest) {
     if (!ok) bad++;
   }
   {
-    const t = readFileSync(join("layouts", "_default", "threats.html"), "utf8"), c = readFileSync(join("assets", "css", "main.css"), "utf8");
-    const drift = headingParity(t.replace("text-3xl md:text-4xl", "text-4xl md:text-5xl"), c), same = headingParity(t, c);
-    const ok = drift.length > 0 && same.length === 0; console.log(`  ${ok ? "ok  " : "MISS"} heading parity: Threats header changed -> ${drift.length} problem(s); unchanged -> ${same.length}`); if (!ok) bad++;
+    const T = siblingTemplates(), c = readFileSync(join("assets", "css", "main.css"), "utf8");
+    const pcases = [
+      ["Threats title classes changed", { ...T, threats: T.threats.replace("text-3xl md:text-4xl", "text-4xl md:text-5xl") }, c, "threats"],
+      ["Platforms description classes changed", { ...T, platforms: T.platforms.replace("max-w-2xl mx-auto mb-3", "max-w-3xl mx-auto mb-3") }, c, "platforms"],
+      ["sibling header block changed", { ...T, threats: T.threats.replace('<header class="mb-8 text-center">', '<header class="mb-12 text-center">') }, c, "header"],
+      ["unexplained extra class in the directory rule", T, c.replace("font-display font-bold mb-4 text-gray-900", "font-display font-bold mb-4 text-gray-900 italic"), "italic"],
+      ["directory rule removed", T, c.replace(/main \.widget-container \.widget-header p \{/, "main .widget-container .widget-header-gone p {"), "no directory heading rule"],
+    ];
+    for (const [name, t, cc, word] of pcases) { const pr = headingParity(t, cc); const ok = pr.length > 0 && pr.some((x) => x.includes(word)); console.log(`  ${ok ? "ok  " : "MISS"} heading parity, ${name}: ${pr.length} problem(s)`); if (!ok) bad++; }
+    const same = headingParity(T, c); console.log(`  ${same.length === 0 ? "ok  " : "MISS"} heading parity, unchanged: ${same.length} problem(s)`); if (same.length) bad++;
   }
   const clean = check(shell, reference, css);
   console.log(`  ${clean.length === 0 ? "ok  " : "MISS"} unmodified build: ${clean.length} problem(s)`);
-  console.log(`  ${cases.length - (banner(shell) === "" ? 1 : 0)} deliberate breaks run`);
+  console.log(`  ${cases.length - (banner(shell) === "" ? 1 : 0)} shell breaks and 5 heading-parity breaks run`);
   process.exit(bad || clean.length ? 1 : 0);
 }
 
-const template = readFileSync(join("layouts", "_default", "threats.html"), "utf8"), cssSource = readFileSync(join("assets", "css", "main.css"), "utf8");
-const problems = check(shell, reference, css).concat(headingParity(template, cssSource));
+const cssSource = readFileSync(join("assets", "css", "main.css"), "utf8");
+const problems = check(shell, reference, css).concat(headingParity(siblingTemplates(), cssSource));
 if (problems.length) {
   console.error("check-directory-shell: FAIL");
   for (const p of problems) console.error("  - " + p);
