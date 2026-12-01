@@ -281,3 +281,12 @@ main .widget-container .widget-header h1 {
 main .widget-container .widget-header p {
   @apply font-sans text-xl text-gray-600 max-w-2xl mx-auto mb-3;
 }
+
+/* directory.disclose.io State page: its incidents table (.threats-table-wrap, from the directory's own markup) needs
+   about 1,080 px. Below that, scroll the table inside its box instead of widening the whole page. Wider screens are
+   left exactly as they were. */
+@media (max-width: 1099px) {
+  main .threats-table-wrap {
+    overflow-x: auto;
+  }
+}
