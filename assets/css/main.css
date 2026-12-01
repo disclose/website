@@ -277,6 +277,7 @@ main .widget-container .widget-header {
 main .widget-container .widget-header h1 {
   @apply text-3xl md:text-4xl font-display font-bold mb-4 text-gray-900 tracking-tight;
 }
+/* font-sans: the Threats description inherits the site font from <body>; here the directory's container sets its own. */
 main .widget-container .widget-header p {
-  @apply text-xl text-gray-600 max-w-2xl mx-auto mb-3;
+  @apply font-sans text-xl text-gray-600 max-w-2xl mx-auto mb-3;
 }
