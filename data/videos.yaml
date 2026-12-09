@@ -1,14 +1,15 @@
 # Video include content
 
-- title: "An intro to disclose.io and hacker safety"
-  description: "caseyjohnellis at HackerCon 2021"
-  url: "https://youtu.be/HJPLUqRT_yU"
-  youtube_id: "HJPLUqRT_yU"
+- title: "Patching the Law: How Hackers Helped DOJ Protect Security Researchers"
+  description: "Leonard Bailey at BSides Las Vegas 2026"
+  url: "https://www.youtube.com/watch?v=72My5A4CHaM&t=6556s"
+  youtube_id: "72My5A4CHaM"
+  start: 6556
 
-- title: "Hacking the Law - Are Bug Bounties a True Safe Harbor?"
-  description: "Amit Elazari at BSidesSF 2018"
-  url: "https://www.youtube.com/watch?v=0fMrZCcshyc"
-  youtube_id: "0fMrZCcshyc"
+- title: "The Hackers, The Lawyers, And The Defense Fund"
+  description: "Harley Geiger, Kurt Opsahl, Miles McCain and others at DEF CON 31"
+  url: "https://www.youtube.com/watch?v=9Tqp-qJ0__Q"
+  youtube_id: "9Tqp-qJ0__Q"
 
 - title: "Hacking Policy and Policy Hacking"
   description: "Amit Elazari at BSidesSF 2023"

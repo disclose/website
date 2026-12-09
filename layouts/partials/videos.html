@@ -41,7 +41,7 @@
           {{/* Embedded player */}}
           <template x-if="playing">
             <iframe
-              src="https://www.youtube.com/embed/{{ .youtube_id }}?autoplay=1"
+              src="https://www.youtube.com/embed/{{ .youtube_id }}?autoplay=1{{ with .start }}&start={{ . }}{{ end }}"
               class="absolute inset-0 w-full h-full"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
