@@ -15,6 +15,8 @@ weight: 140
 
 ## More Videos
 
+- [Patching the Law: The Story of How Hackers Helped DOJ Protect Security Researchers](https://www.youtube.com/watch?v=72My5A4CHaM&t=6556s): Leonard Bailey, BSides Las Vegas 2026 (Breaking Ground keynote)
+- [The Hackers, The Lawyers, And The Defense Fund](https://www.youtube.com/watch?v=9Tqp-qJ0__Q): Harley Geiger, Kurt Opsahl, Miles McCain and others, DEF CON 31, 2023
 - [Hacking Policy and Policy Hacking](https://www.youtube.com/watch?v=Ms1CPV6dnU8): Amit Elazari, BSidesSF 2023
 - [The State of Vulnerability Disclosure](https://www.youtube.com/watch?v=ARWG35whYLs)
 - [The State of Bug Bounties & AMA](https://www.youtube.com/watch?v=sOSoG3ysbH8): Casey Ellis, Bugcrowd LevelUp 0x01, 2017
