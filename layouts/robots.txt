@@ -9,7 +9,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # AI crawlers and agents, named so the welcome is explicit
-{{ range slice "GPTBot" "OAI-SearchBot" "ChatGPT-User" "ClaudeBot" "Claude-SearchBot" "Claude-User" "anthropic-ai" "PerplexityBot" "Perplexity-User" "Google-Extended" "Applebot-Extended" "Amazonbot" "Meta-ExternalAgent" "CCBot" "cohere-ai" "MistralAI-User" "DuckAssistBot" -}}
+{{ range slice "GPTBot" "OAI-SearchBot" "ChatGPT-User" "ClaudeBot" "Claude-SearchBot" "Claude-User" "PerplexityBot" "Perplexity-User" "Google-Extended" "Applebot-Extended" "Amazonbot" "Meta-ExternalAgent" "CCBot" "cohere-ai" "MistralAI-User" "DuckAssistBot" -}}
 User-agent: {{ . }}
 Allow: /
 
