@@ -19,7 +19,9 @@ Browse every known vulnerability disclosure and bug bounty program. Each entry i
 ## Lookup
 **[lookup.disclose.io](https://lookup.disclose.io)**: Security contact attribution
 
-Turn any input, domain, IP, URL, email, ASN, npm package, mobile app, hardware product, free-text company name, into the right disclosure contact. The tool chains 11 attribution strategies (security.txt, the Directory, WHOIS, DNS SOA, common security@ aliases, bug bounty platform records, and more) and returns the highest-confidence contact with provenance. Available as a web UI, HTTP API, and MCP server.
+Find where to report a security issue in a domain, package, repository or app. Lookup shows the source of each contact and explains whether it reaches the owner, a service provider or a coordinator.
+
+Use the [web app](https://lookup.disclose.io/), explore the [HTTP API](https://lookup.disclose.io/api-docs) or [connect an AI assistant to the MCP server](https://lookup.disclose.io/guide/mcp). No account or API key is required.
 
 ## Vault
 **[vault.disclose.io](https://vault.disclose.io)**: Cryptographically enforced disclosure deadlines
