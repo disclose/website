@@ -20,7 +20,7 @@ Below is the full ecosystem. Every component answers a real question someone ask
 - [directory.disclose.io](https://directory.disclose.io?utm_source=universe&utm_medium=onepager&utm_campaign=directory): the open **system of record** for every known VDP and bug bounty program
 - [disclose.io/programs](/programs): curated programs with safe harbor language
 - [disclose.io/platforms](/platforms): bug bounty platforms supporting safe harbor
-- [disclose.io/threats](/threats): the public archive of legal threats to security researchers
+- [disclose.io/threats](/threats/): the public archive of legal threats to security researchers
 - [disclose.io/history](/history): 20+ years of coordinated disclosure
 
 ## Tools

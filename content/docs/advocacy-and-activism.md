@@ -28,7 +28,7 @@ Following is a collection of letters and statements that disclose.io and/or its 
 - [Calling for Cybersecurity in Critical Infrastructure Modernization](https://www.rapid7.com/blog/post/2021/05/21/calling-for-cybersecurity-in-critical-infrastructure-modernization/) (May 2021): Coalition letter urging Congress and the Biden Administration to integrate cybersecurity requirements into infrastructure modernization legislation.
 - [An Open Letter on Election Security](https://www.eff.org/deeplinks/2020/11/elections-are-partisan-affairs-election-security-isnt) (November 2020): Open letter alongside the EFF, Bugcrowd, the Centre for Democracy and Technology, Verified Voting, and others.
 - [Open Letter to Columbus City Attorney Zach Klein](/uploads/open_letter_columbus_attorney_zach_klein.pdf): Regarding the prosecution of a security researcher who reported vulnerabilities in city election systems.
-- [Response to Voatz](/voatz-response-letter): Addressing Voatz's claims about security researchers who identified vulnerabilities in their mobile voting application.
+- [Response to Voatz](/uploads/voatz-response-letter.pdf): Addressing Voatz's claims about security researchers who identified vulnerabilities in their mobile voting application.
 
 ## Hacking Policy Council
 
